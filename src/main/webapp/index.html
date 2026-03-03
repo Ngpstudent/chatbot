@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>MEDIBOT - Demo Mode</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div class="main-container">
+        <div class="chat-header">
+            <h1>MEDIBOT <span>+</span> (Demo)</h1>
+            <p>Your First Aid Assistant</p>
+        </div>
+
+        <div id="chat-window" class="chat-window">
+            <div class="message bot-message">
+                <p>Hello! I am MEDIBOT (Demo Mode). I can help you with first-aid advice and symptom analysis. Please
+                    describe your emergency or symptom.</p>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput"
+                placeholder="Type your symptom here... (e.g., 'I have a burn' or 'chest pain')">
+            <button onclick="sendMessage()">Send</button>
+            <button id="voiceBtn" onclick="startVoice()" class="voice-btn">🎤</button>
+        </div>
+
+        <!-- AR Module Trigger (Simulation) -->
+        <div id="ar-modal" class="ar-modal">
+            <div class="ar-content">
+                <span class="close" onclick="closeAR()">&times;</span>
+                <h2>AR First Aid Guide</h2>
+                <p>Scanning surface...</p>
+                <div class="camera-feed-simulation">
+                    <img src="https://via.placeholder.com/400x300?text=Camera+Feed+Simulation" alt="Camera Feed">
+                    <div id="ar-overlay" class="ar-overlay-arrow"></div>
+                </div>
+                <p id="ar-instruction-text">Align camera with the patient...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Overlay to force simulation mode since we are running from file://
+        // The original script.js has a fetch call that will fail on file protocol or 404
+        // We override sendMessage to ensure the fallback logic always runs for this demo
+
+        const originalSendMessage = sendMessage;
+        sendMessage = function () {
+            var inputField = document.getElementById("userInput");
+            var message = inputField.value.trim();
+            if (message === "") return;
+
+            appendMessage(message, 'user-message');
+            inputField.value = "";
+
+            // Directly call the delayed reply simulation
+            if (message.toLowerCase().includes("ar") || message.toLowerCase().includes("show")) {
+                appendMessage("Activating AR Assistance Module...", 'bot-message');
+                setTimeout(openAR, 1000);
+            } else {
+                delayedReply(message);
+            }
+        };
+    </script>
+
+</body>
+
+</html>
